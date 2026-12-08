@@ -27,7 +27,6 @@ pub fn parse_lights(input: &str) -> IResult<&str, Vec<Light>> {
     Ok((input, lights))
 }
 
-/* Ledningene går begge veier. Wiring holder alle naboene til hver lampe */
 pub struct Wiring {
     neighbours: HashMap<u32, Vec<u32>>,
 }
@@ -52,7 +51,6 @@ impl Wiring {
         &self.neighbours[&id]
     }
 
-    /* Et hjørne har bare to naboer. Vi tar det med lavest id, så svaret alltid blir likt */
     fn corner(&self) -> u32 {
         *self
             .neighbours
@@ -64,14 +62,11 @@ impl Wiring {
     }
 }
 
-/* Lampene lagt ut rad for rad */
 pub struct Grid {
     pub rows: Vec<Vec<u32>>,
 }
 
 impl Grid {
-    /* Første rad følger kanten fra et hjørne til neste hjørne (kantlamper har maks tre naboer).
-    Hver neste rad er naboen under hver lampe: den eneste som ikke har fått plass ennå */
     pub fn build(wiring: &Wiring) -> Self {
         let corner = wiring.corner();
         let mut placed = HashSet::from([corner]);
@@ -79,7 +74,7 @@ impl Grid {
 
         loop {
             let current = *first_row.last().expect("The row is never empty");
-            /* Raden er ferdig når vi står på neste hjørne */
+
             if first_row.len() > 1 && wiring.neighbours(current).len() == 2 {
                 break;
             }
@@ -120,7 +115,6 @@ impl Grid {
         self.rows[middle][middle]
     }
 
-    /* Hvor i rutenettet (rad, kolonne) lampa med denne id-en ligger */
     pub fn position(&self, id: u32) -> (i64, i64) {
         self.rows
             .iter()

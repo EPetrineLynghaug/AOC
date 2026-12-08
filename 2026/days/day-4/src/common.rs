@@ -16,7 +16,6 @@ pub enum Color {
     Violet,
 }
 
-/* Option: Some(farge) når vi kan lese den, None når det står ? */
 fn parse_color(input: &str) -> IResult<&str, Option<Color>> {
     alt((
         value(Some(Color::Red), char('r')),
@@ -36,8 +35,6 @@ pub fn parse_barcodes(input: &str) -> IResult<&str, Vec<Vec<Option<Color>>>> {
     Ok((input, barcodes))
 }
 
-/* Printeren gjentar instruksjonene, så alle plasser med samme rest (index % period)
-må ha samme farge. Spørsmålstegn passer med alt. */
 pub fn fits(barcode: &[Option<Color>], period: usize) -> bool {
     let mut colors: Vec<Option<Color>> = vec![None; period];
 
@@ -55,7 +52,6 @@ pub fn fits(barcode: &[Option<Color>], period: usize) -> bool {
     })
 }
 
-/* Korteste antall instruksjoner. Lengden på strekkoden virker alltid, så find finner alltid noe */
 pub fn shortest_period(barcode: &[Option<Color>]) -> usize {
     (1..=barcode.len())
         .find(|period| fits(barcode, *period))

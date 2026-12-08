@@ -8,7 +8,6 @@ use nom::{
     sequence::{delimited, preceded, separated_pair},
 };
 
-/* Hver knapp på mikrobølgeovnen. Tallene vi bytter ut er tekst, fordi vi jobber med sifrene */
 #[derive(Debug, Clone)]
 pub enum Button {
     Append(String),
@@ -20,7 +19,6 @@ pub enum Button {
 }
 
 impl Button {
-    /* Hva skjermen viser etter at vi har trykket på knappen */
     pub fn press(&self, display: u64) -> u64 {
         match self {
             Button::Append(digits) => match display {
@@ -36,7 +34,7 @@ impl Button {
                 .replace(from.as_str(), to)
                 .parse()
                 .expect("Digits are a number"),
-            /* {:o} skriver tallet i åttetallssystemet, og så leser vi sifrene som et vanlig tall */
+
             Button::Oct => format!("{display:o}")
                 .parse()
                 .expect("Octal digits are a number"),
@@ -45,7 +43,6 @@ impl Button {
     }
 }
 
-/* Rekkefølgen i alt betyr noe: Replace må prøves før Append, siden begge starter med siffer */
 fn parse_button(input: &str) -> IResult<&str, Button> {
     delimited(
         char('['),

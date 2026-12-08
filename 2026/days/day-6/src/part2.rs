@@ -47,8 +47,6 @@ impl From<(i64, i64)> for Vector {
     }
 }
 
-/* En 2x2-matrise skrevet som to kolonner. Å snu, rotere og strekke rutenettet
-er det samme som å gange med en slik matrise */
 #[derive(Debug, Clone, Copy)]
 struct Matrix {
     first: Vector,
@@ -64,8 +62,6 @@ impl Matrix {
         self.first * vector.x + self.second * vector.y
     }
 
-    /* Matrisen M som sender `from` til `to`, altså M = to * from⁻¹.
-    from⁻¹ er (1 / det) ganger den adjungerte, så vi deler på det helt til slutt */
     fn mapping(from: Matrix, to: Matrix) -> Matrix {
         let det = from.determinant();
         let divide = |vector: Vector| {
@@ -86,7 +82,6 @@ impl Matrix {
     }
 }
 
-/* Lampe 1, 2 og 3 sine faste plasser. Testen bruker andre plasser, derfor er de et argument */
 const ANCHORS: [(u32, Vector); 3] = [
     (1, Vector { x: 47, y: 30 }),
     (2, Vector { x: 29, y: 59 }),
@@ -98,8 +93,6 @@ pub fn solution(input: &str) -> String {
     format!("{},{}", lamp.x, lamp.y)
 }
 
-/* Vi finner matrisen ut fra hvordan lampe 2 og 3 ligger i forhold til lampe 1,
-og bruker den samme matrisen på lampa vi leter etter */
 pub fn locate(input: &str, anchors: [(u32, Vector); 3], target: u32) -> Vector {
     let lights = parse_lights(input).expect("Couldn't parse the lights").1;
     let grid = Grid::build(&Wiring::from(lights.as_slice()));

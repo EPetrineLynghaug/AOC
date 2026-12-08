@@ -5,17 +5,14 @@ mod part1;
 mod part2;
 
 fn main() {
-    /* include_str! legger input.txt rett inn i programmet når vi kompilerer */
     let input = include_str!("../input.txt");
 
-    /*Part one solution */
     println!(
         "{} {}",
         "Part 1:".underline(),
         part1::solution(input).bold()
     );
 
-    /*Part two solution */
     println!(
         "{} {}",
         "Part 2:".underline(),
@@ -23,7 +20,7 @@ fn main() {
     );
 }
 
-#[cfg(test)] /* kompileres bare når vi kjører cargo test */
+#[cfg(test)]
 mod test {
     use super::*;
 
@@ -42,7 +39,6 @@ D is between E and B";
         assert_eq!(resulte, "10185,13797");
     }
 
-    /* Eget eksempel: B og C peker på hverandre, så de kan bare løses sammen */
     const INPUT2: &str = "A is at 0,0
 X is +1,+1 from C
 B is between A and C

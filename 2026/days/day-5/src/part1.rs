@@ -5,7 +5,6 @@ use crate::common::parse_buttons;
 pub fn solution(input: &str) -> u64 {
     let buttons = parse_buttons(input).expect("Couldn't parse the buttons").1;
 
-    /* reached er alle tall vi har sett, frontier er tallene vi kom til med siste trykk */
     let mut reached = HashSet::from([0]);
     let mut frontier = vec![0];
 

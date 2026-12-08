@@ -2,7 +2,6 @@ use nom::{
     IResult, Parser, branch::alt, character::complete::char, combinator::value, multi::many0,
 };
 
-/* Fargene kommer alltid i denne rekkefølgen: roygbv. Tallet er plassen i mønsteret */
 #[derive(Debug, Clone, Copy)]
 pub enum Color {
     Red = 0,
@@ -13,7 +12,6 @@ pub enum Color {
     Violet = 5,
 }
 
-/* value gir oss enum-verdien når char finner bokstaven */
 fn parse_color(input: &str) -> IResult<&str, Color> {
     alt((
         value(Color::Red, char('r')),

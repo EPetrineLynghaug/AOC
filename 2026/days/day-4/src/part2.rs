@@ -5,7 +5,6 @@ pub fn solution(input: &str) -> usize {
         .expect("Couldn't parse the barcodes")
         .1;
 
-    /* Linjeskiftene skulle aldri vært der: concat limer alle linjene sammen til én lang strekkode */
     let barcode: Vec<Option<Color>> = barcodes.concat();
 
     shortest_period(&barcode)

@@ -18,7 +18,6 @@ pub struct Point {
     pub y: i64,
 }
 
-/* De tre måtene en plass kan beskrives på */
 #[derive(Debug)]
 pub enum Rule<'a> {
     At(Point),
@@ -32,7 +31,6 @@ pub struct Instruction<'a> {
     pub rule: Rule<'a>,
 }
 
-/* nom sin i64 tar både + og - foran tallet */
 fn parse_point(input: &str) -> IResult<&str, Point> {
     map(
         separated_pair(complete::i64, char(','), complete::i64),
@@ -73,9 +71,6 @@ pub fn parse_instructions(input: &str) -> IResult<&str, Vec<Instruction<'_>>> {
     Ok((input, instructions))
 }
 
-/* En regel skrevet om til en likning: summen av koeffisient * plass = verdi.
-x og y regnes hver for seg, men de har de samme koeffisientene.
-Ratio er et eksakt brøktall, så halveringene i "between" blir aldri avrundet */
 #[derive(Debug, Default)]
 struct Equation<'a> {
     terms: BTreeMap<&'a str, Rational64>,
@@ -88,18 +83,17 @@ impl<'a> From<&Instruction<'a>> for Equation<'a> {
         let one = Rational64::ONE;
 
         match instruction.rule {
-            /* name = point */
             Rule::At(point) => {
                 equation.add(instruction.name, one);
                 equation.value = point.into();
             }
-            /* name - from = offset */
+
             Rule::From(offset, from) => {
                 equation.add(instruction.name, one);
                 equation.add(from, -one);
                 equation.value = offset.into();
             }
-            /* 2 * name - first - second = 0 */
+
             Rule::Between(first, second) => {
                 equation.add(instruction.name, Rational64::from_integer(2));
                 equation.add(first, -one);
@@ -135,7 +129,6 @@ impl<'a> Equation<'a> {
         self.value.1 *= factor;
     }
 
-    /* Fjerner `name` fra likningen ved å trekke fra pivot-likningen, der `name` har koeffisient 1 */
     fn eliminate(&mut self, name: &str, pivot: &Equation<'a>) {
         let Some(&factor) = self.terms.get(name) else {
             return;
@@ -147,15 +140,11 @@ impl<'a> Equation<'a> {
         self.value.1 -= factor * pivot.value.1;
     }
 
-    /* Står det bare `name` igjen i likningen, er plassen funnet */
     fn solves(&self, name: &str) -> bool {
         self.terms.len() == 1 && self.terms.contains_key(name)
     }
 }
 
-/* Gauss-Jordan-eliminasjon: hver ny likning får alle kjente pivoter fjernet,
-og så fjernes den nye pivoten fra alle de gamle. Likninger som blir tomme sa ingenting nytt.
-Det holder ikke å bare følge reglene framover, noen plasser er bare bestemt av en løkke av regler */
 pub fn locate(instructions: &[Instruction<'_>], target: &str) -> Point {
     let mut pivots: Vec<(&str, Equation<'_>)> = Vec::new();
 

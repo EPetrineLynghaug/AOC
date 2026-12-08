@@ -15,21 +15,23 @@ Mine løsninger på [Advent of Code](https://adventofcode.com), skrevet i ren Ru
         /__\              -       ###@####@###H##
         |__|                - \IIIIIIIIIIIIIII\##
                         - []  H  #######@###@###@   3 **
-                       - [][] H [] #@#####  ..  .
-                        []    H  .''''''...'  ''
-                       [][]   H  ====  ~    ~   ~
-                           [] H .' ~     ~    ~     4 **
-          H                   H '..... ~ .''.  .'
+   -                   - [][] H [] #@#####  ..  .
+        -               []    H  .''''''...'  ''
+-  ____                [][]   H  ====  ~    ~   ~
+  /____\  \III             [] H .' ~     ~    ~     4 **
+  |n_L-|  H                   H '..... ~ .''.  .'
           H                   /IIIII/ ''' .  ''
   /\  /\  H                |\|\|\|| H  ___|_    /
  /  \/  \ H             -  |_____n| H  \___/   /    5 **
+/ [] \.'' H          /~\      -     H   | |   / /
+ /\'.'/\  H         /'  \  -     -  H   | |  /      8 **
 /  \ /  \ /III/\III/  .' \IIIIIIIIII\   | | / / /
  /\ /    \ /\/  \ / '   . \        -       /   /    6 **
 /  \ /\   /  \   /.  '    .\   -       -  / / /
     /  \ /    \. '  . ' x  .' .   -      /   /      7 **
 ```
 
-⭐ **14 stjerner**
+⭐ **16 stjerner**
 
 | Dag | Oppgave | Del 1 | Del 2 |
 | :-: | ------- | :---: | :---: |
@@ -40,6 +42,7 @@ Mine løsninger på [Advent of Code](https://adventofcode.com), skrevet i ren Ru
 | 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐ | ⭐ |
 | 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | ⭐ | ⭐ |
 | 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐ | ⭐ |
+| 8 | [Word Pass](https://adventofcode.com/2026/day/8) | ⭐ | ⭐ |
 
 ## Oppsett
 

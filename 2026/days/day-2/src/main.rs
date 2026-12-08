@@ -5,17 +5,14 @@ mod part1;
 mod part2;
 
 fn main() {
-    /* include_str! legger input.txt rett inn i programmet når vi kompilerer */
     let input = include_str!("../input.txt");
 
-    /*Part one solution */
     println!(
         "{} {}",
         "Part 1:".underline(),
         format!("{}", part1::solution(input)).bold()
     );
 
-    /*Part two solution */
     println!(
         "{} {}",
         "Part 2:".underline(),
@@ -23,7 +20,7 @@ fn main() {
     );
 }
 
-#[cfg(test)] /* kompileres bare når vi kjører cargo test */
+#[cfg(test)]
 mod test {
     use super::*;
 
