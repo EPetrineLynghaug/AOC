@@ -11,27 +11,27 @@ Mine løsninger på [Advent of Code](https://adventofcode.com), skrevet i ren Ru
 'o-OO\IIIII/__\IIIIIIIIIIIIIIIIIIIIIIIIIIIIIII/##
 ||_     *  |n_|      -     ////////// ____ ###H##
 /__\    |         -    -  ////////// /|XX|\ ##H##   2 **
-|_n|     /\              //////////  |_[]_| #@H@#
-        /__\              -       ###@####@###H##
-        |__|                - \IIIIIIIIIIIIIII\##
+|_n|     /\    ________  //////////  |_[]_| #@H@#
+        /__\  |        |  -       ###@####@###H##
+        |__|  |_n_[]_[]|    - \IIIIIIIIIIIIIII\##
                         - []  H  #######@###@###@   3 **
-   -                   - [][] H [] #@#####  ..  .
-        -               []    H  .''''''...'  ''
--  ____                [][]   H  ====  ~    ~   ~
-  /____\  \III             [] H .' ~     ~    ~     4 **
-  |n_L-|  H                   H '..... ~ .''.  .'
-          H                   /IIIII/ ''' .  ''
-  /\  /\  H                |\|\|\|| H  ___|_    /
- /  \/  \ H             -  |_____n| H  \___/   /    5 **
-/ [] \.'' H          /~\      -     H   | |   / /
- /\'.'/\  H         /'  \  -     -  H   | |  /      8 **
+   -     IIIIIIIIIIII/ - [][] H [] #@#####  ..  .
+        -        -   H  []    H  .''''''...'  ''   10 **
+-  ____      -       H [][]   H  ====  ~    ~   ~
+  /____\  \IIIIIIIIII\ ... [] H .' ~     ~    ~     4 **
+  |n_L-|  H  .'''..''.' - '.  H '..... ~ .''.  .'
+          H '.  -    -   -.'  /IIIII/ ''' .  ''     9 **
+  /\  /\  H   ''. -  ...'' |\|\|\|| H  ___|_    /
+ /  \/  \ H   .' -.''   -  |_____n| H  \___/   /    5 **
+/ [] \.'' H .'   .'  /~\      -     H   | |   / /
+ /\'.'/\  H '...' - /'  \  -     -  H   | |  /      8 **
 /  \ /  \ /III/\III/  .' \IIIIIIIIII\   | | / / /
  /\ /    \ /\/  \ / '   . \        -       /   /    6 **
 /  \ /\   /  \   /.  '    .\   -       -  / / /
     /  \ /    \. '  . ' x  .' .   -      /   /      7 **
 ```
 
-⭐ **16 stjerner**
+⭐ **20 stjerner**
 
 | Dag | Oppgave | Del 1 | Del 2 |
 | :-: | ------- | :---: | :---: |
@@ -43,6 +43,8 @@ Mine løsninger på [Advent of Code](https://adventofcode.com), skrevet i ren Ru
 | 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | ⭐ | ⭐ |
 | 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐ | ⭐ |
 | 8 | [Word Pass](https://adventofcode.com/2026/day/8) | ⭐ | ⭐ |
+| 9 | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | ⭐ | ⭐ |
+| 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | ⭐ | ⭐ |
 
 ## Oppsett
 
